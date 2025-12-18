@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+button{background:#0b5ed7;color:#fff;font-size:16px;border:none;}
+</style>
+</head>
+<body>
+<div class="container">
+<h2>Jeppiaar Arts and Science College<br>Lab Student Register</h2>
+<form id="regForm">
+<input type="date" id="date" required>
+<input placeholder="Name" id="name" required>
+<input placeholder="Register No" id="regno" required>
+<input placeholder="Department & Year" id="deptyear">
+<input placeholder="Section" id="section">
+<input placeholder="Subject" id="subject">
+<input placeholder="System No" id="systemno">
+<input type="time" id="intime">
+<input type="time" id="outtime">
+<input placeholder="Faculty Name" id="faculty">
+<textarea placeholder="Remarks" id="remarks"></textarea>
+<input placeholder="Signature" id="signature">
+<button type="submit">Submit</button>
+</form>
+</div>
+
+
+<script>
+const form = document.getElementById('regForm');
+form.addEventListener('submit', e => {
+e.preventDefault();
+
+
+fetch('https://script.google.com/macros/s/AKfycbxg1WVpOJa4260RB5yfp4D_TRjJdWBnxFdQ62sWnsQRrqWImDYQx01SlAcH26XQkq8g/exec', {
+method: 'POST',
+body: JSON.stringify({
+date: date.value,
+name: name.value,
+regno: regno.value,
+deptyear: deptyear.value,
+section: section.value,
+subject: subject.value,
+systemno: systemno.value,
+intime: intime.value,
+outtime: outtime.value,
+faculty: faculty.value,
+remarks: remarks.value,
+signature: signature.value
+})
+}).then(()=>{
+alert('Saved Successfully');
+form.reset();
+});
+});
+</script>
+</body>
+</html>
